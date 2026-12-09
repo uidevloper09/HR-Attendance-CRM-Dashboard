@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | CrewNest HRMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell" data-app-shell>
+    <main class="main-content">
+      <div class="page-wrap">
+        <div class="page-heading">
+          <div>
+            <div class="breadcrumb-lite">Workspace / Overview</div>
+            <h1>Good morning, Olivia</h1>
+          </div>
+          <div data-role-switcher></div>
+        </div>
+
+        <section class="row g-3 mb-3" aria-label="Key metrics">
+          <div class="col-6 col-xl-3">
+            <article class="metric-card">
+              <div class="d-flex justify-content-between"><span class="metric-icon"><i class="bi bi-people"></i></span><span class="metric-trend"><i class="bi bi-arrow-up"></i> 8.4%</span></div>
+              <div><div class="metric-value" id="employeeCount">248</div><div class="metric-label">Total employees</div></div>
+            </article>
+          </div>
+          <div class="col-6 col-xl-3">
+            <article class="metric-card">
+              <div class="d-flex justify-content-between"><span class="metric-icon" style="background:#e4f7f3;color:#12a594"><i class="bi bi-check2-circle"></i></span><span class="metric-trend"><i class="bi bi-arrow-up"></i> 3.1%</span></div>
+              <div><div class="metric-value" data-count="present">220</div><div class="metric-label">Present today</div></div>
+            </article>
+          </div>
+          <div class="col-6 col-xl-3">
+            <article class="metric-card">
+              <div class="d-flex justify-content-between"><span class="metric-icon" style="background:#fff1c9;color:#b77900"><i class="bi bi-calendar2-x"></i></span><span class="metric-trend text-warning">12 pending</span></div>
+              <div><div class="metric-value" data-count="leave">18</div><div class="metric-label">On leave</div></div>
+            </article>
+          </div>
+          <div class="col-6 col-xl-3">
+            <article class="metric-card">
+              <div class="d-flex justify-content-between"><span class="metric-icon" style="background:#feeaea;color:#ef4444"><i class="bi bi-person-x"></i></span><span class="metric-trend text-danger">Needs review</span></div>
+              <div><div class="metric-value">10</div><div class="metric-label">Absent today</div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="row g-3 mb-3">
+          <div class="col-lg-8">
+            <article class="panel h-100">
+              <div class="panel-header"><h2>Attendance overview</h2><div class="dropdown"><button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown">This week</button><div class="dropdown-menu dropdown-menu-end"><button class="dropdown-item">This week</button><button class="dropdown-item">This month</button></div></div></div>
+              <div style="height:280px"><canvas id="attendanceChart"></canvas></div>
+            </article>
+          </div>
+          <div class="col-lg-4">
+            <article class="panel h-100">
+              <div class="panel-header"><h2>Department split</h2><button class="btn btn-sm btn-light" type="button" id="departmentAction">Details</button></div>
+              <div class="d-flex justify-content-between align-items-center py-2"><span><i class="bi bi-circle-fill me-2" style="color:#635bff"></i>Engineering</span><strong>68</strong></div>
+              <div class="progress mb-3" style="height:6px"><div class="progress-bar" style="width:27%;background:#635bff"></div></div>
+              <div class="d-flex justify-content-between align-items-center py-2"><span><i class="bi bi-circle-fill me-2" style="color:#12a594"></i>Sales</span><strong>54</strong></div>
+              <div class="progress mb-3" style="height:6px"><div class="progress-bar" style="width:22%;background:#12a594"></div></div>
+              <div class="d-flex justify-content-between align-items-center py-2"><span><i class="bi bi-circle-fill me-2" style="color:#f59e0b"></i>Operations</span><strong>47</strong></div>
+              <div class="progress mb-3" style="height:6px"><div class="progress-bar" style="width:19%;background:#f59e0b"></div></div>
+              <div class="d-flex justify-content-between align-items-center py-2"><span><i class="bi bi-circle-fill me-2" style="color:#3b82f6"></i>Other</span><strong>79</strong></div>
+              <div class="progress" style="height:6px"><div class="progress-bar" style="width:32%;background:#3b82f6"></div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="row g-3">
+          <div class="col-lg-8">
+            <article class="table-card">
+              <div class="panel-header px-3 pt-3 mb-0"><h2>Team overview</h2><a class="btn btn-sm btn-light" href="pages/modules.html?module=Employees">View all</a></div>
+              <div class="table-responsive">
+                <table class="table align-middle">
+                  <thead><tr><th>Employee</th><th>Department</th><th>Status</th><th></th></tr></thead>
+                  <tbody id="recentActivityTable"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4">
+            <article class="panel">
+              <div class="panel-header"><h2>Upcoming</h2><button class="btn btn-sm btn-light" type="button" id="viewCalendar">Calendar</button></div>
+              <div class="d-flex align-items-center gap-3 py-3 border-bottom"><div class="text-center rounded-3 bg-primary-subtle text-primary px-3 py-2"><strong>14</strong><small class="d-block">DEC</small></div><div><strong>Company Town Hall</strong><div class="text-muted small">10:00 AM · Main Hall</div></div></div>
+              <div class="d-flex align-items-center gap-3 py-3 border-bottom"><div class="text-center rounded-3 bg-warning-subtle text-warning px-3 py-2"><strong>18</strong><small class="d-block">DEC</small></div><div><strong>Mia Chen's birthday</strong><div class="text-muted small">Sales · 4th anniversary</div></div></div>
+              <div class="d-flex align-items-center gap-3 py-3"><div class="text-center rounded-3 bg-success-subtle text-success px-3 py-2"><strong>25</strong><small class="d-block">DEC</small></div><div><strong>Christmas Day</strong><div class="text-muted small">Company holiday</div></div></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/auth-demo.js"></script>
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => renderDashboard());
+    document.getElementById("departmentAction")?.addEventListener("click", () => CrewNestUtils.toast("Department report opened"));
+    document.getElementById("viewCalendar")?.addEventListener("click", () => CrewNestUtils.toast("Calendar view opened"));
+  </script>
+</body>
+</html>

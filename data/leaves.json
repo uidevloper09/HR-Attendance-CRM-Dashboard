@@ -1,0 +1,5 @@
+[
+  {"id":"LV-1001","employee":"Mia Chen","type":"Annual Leave","from":"2026-12-09","to":"2026-12-10","days":2,"status":"Pending"},
+  {"id":"LV-1002","employee":"Ethan Brown","type":"Sick Leave","from":"2026-12-03","to":"2026-12-03","days":1,"status":"Approved"},
+  {"id":"LV-1003","employee":"Ava Patel","type":"Casual Leave","from":"2026-12-14","to":"2026-12-15","days":2,"status":"Rejected"}
+]

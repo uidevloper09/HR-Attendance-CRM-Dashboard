@@ -1,0 +1,7 @@
+[
+  {"employeeId":"EMP-1001","date":"2026-12-09","checkIn":"08:55","checkOut":"17:42","status":"Present"},
+  {"employeeId":"EMP-1002","date":"2026-12-09","checkIn":"09:18","checkOut":"","status":"Late"},
+  {"employeeId":"EMP-1003","date":"2026-12-09","checkIn":"","checkOut":"","status":"On Leave"},
+  {"employeeId":"EMP-1004","date":"2026-12-09","checkIn":"08:49","checkOut":"17:20","status":"Present"},
+  {"employeeId":"EMP-1005","date":"2026-12-09","checkIn":"","checkOut":"","status":"Absent"}
+]
