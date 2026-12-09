@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile | CrewNest HRMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body><div class="app-shell" data-app-shell><main class="main-content"><div class="page-wrap">
+  <div class="page-heading"><div><div class="breadcrumb-lite">Workspace / People</div><h1>My Profile</h1></div><div><button class="btn btn-light" id="cancelProfile" type="button">Cancel</button><button class="btn btn-primary ms-2" id="saveProfile" type="button">Save changes</button></div></div>
+  <form id="profileForm" novalidate>
+    <section class="panel mb-3"><div class="panel-header"><h2>Personal information</h2></div>
+      <div class="row g-3 align-items-start"><div class="col-md-3 text-center"><img id="profilePreview" class="avatar mb-2" style="width:112px;height:112px" alt="Profile preview"><label class="btn btn-light btn-sm d-block" for="profilePhoto">Upload photo</label><input id="profilePhoto" type="file" accept="image/*" class="d-none"></div>
+      <div class="col-md-9"><div class="row g-3">
+        <div class="col-md-6"><label class="form-label">First name</label><input class="form-control" name="firstName" required></div><div class="col-md-6"><label class="form-label">Last name</label><input class="form-control" name="lastName" required></div>
+        <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" name="email" type="email" required></div><div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" type="tel" required></div>
+        <div class="col-md-4"><label class="form-label">Date of birth</label><input class="form-control" name="dateOfBirth" type="date"></div><div class="col-md-4"><label class="form-label">Gender</label><select class="form-select" name="gender"><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></div><div class="col-md-4"><label class="form-label">Address</label><input class="form-control" name="address"></div>
+      </div></div></div>
+    </section>
+    <section class="panel mb-3"><div class="panel-header"><h2>Employment information</h2></div><div class="row g-3">
+      <div class="col-md-4"><label class="form-label">Employee ID</label><input class="form-control" name="employeeId" readonly></div><div class="col-md-4"><label class="form-label">Department</label><input class="form-control" name="department" readonly></div><div class="col-md-4"><label class="form-label">Designation</label><input class="form-control" name="designation" readonly></div>
+      <div class="col-md-4"><label class="form-label">Reporting manager</label><input class="form-control" name="reportingManager" readonly></div><div class="col-md-4"><label class="form-label">Joining date</label><input class="form-control" name="joiningDate" type="date" readonly></div><div class="col-md-4"><label class="form-label">Employment status</label><input class="form-control" name="employmentStatus" readonly></div>
+    </section>
+    <section class="panel"><div class="panel-header"><h2>Additional information</h2></div><div class="row g-3"><div class="col-md-6"><label class="form-label">Emergency contact name</label><input class="form-control" name="emergencyName"></div><div class="col-md-6"><label class="form-label">Emergency phone</label><input class="form-control" name="emergencyPhone" type="tel"></div><div class="col-md-12"><label class="form-label">Skills</label><input class="form-control" name="skills"></div><div class="col-md-12"><label class="form-label">About me</label><textarea class="form-control" name="about" rows="4"></textarea></div></div></section>
+  </form>
+</div></main></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/storage.js"></script><script src="../assets/js/utilities.js"></script><script src="../assets/js/auth-demo.js"></script><script src="../assets/js/role-service.js"></script><script src="../assets/js/permission-service.js"></script><script src="../assets/js/profile-service.js"></script><script src="../assets/js/app.js"></script>
+<script>
+let originalProfile;
+function populate(profile){const form=document.getElementById("profileForm");Object.entries(profile).forEach(([key,value])=>{if(form.elements[key]&&!form.elements[key].matches("input[type=file]"))form.elements[key].value=value||""});const preview=document.getElementById("profilePreview");preview.src=profile.photo||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Crect width='112' height='112' fill='%23dde5f3'/%3E%3Ctext x='56' y='65' text-anchor='middle' font-size='34' fill='%23635bff'%3E"+encodeURIComponent((profile.firstName||"C")[0]+(profile.lastName||"N")[0])+"%3C/text%3E%3C/svg%3E";}
+document.addEventListener("DOMContentLoaded",()=>{CrewNestAuth.requireAuth();if(!CrewNestAuth.isAuthenticated())return;originalProfile=CrewNestProfile.get();populate(originalProfile);const role=CrewNestRole.get();if(["super_admin","company_admin","hr_manager"].includes(role)){["department","designation","employeeId","employmentStatus"].forEach(name=>{const field=document.getElementById("profileForm").elements[name];if(field)field.readOnly=false;});}});
+document.getElementById("profilePhoto").addEventListener("change",function(){const file=this.files[0];if(!file)return;if(file.size>2*1024*1024){CrewNestUtils.toast("Choose an image smaller than 2 MB","danger");this.value="";return;}const reader=new FileReader();reader.onload=()=>{document.getElementById("profilePreview").src=reader.result;};reader.readAsDataURL(file);});
+document.getElementById("saveProfile").addEventListener("click",()=>{const form=document.getElementById("profileForm");if(!form.checkValidity()){form.classList.add("was-validated");CrewNestUtils.toast("Please complete required fields","danger");return;}const data={};new FormData(form).forEach((value,key)=>data[key]=value);data.photo=document.getElementById("profilePreview").src.startsWith("data:image")?document.getElementById("profilePreview").src:"";CrewNestProfile.save(data);const session=CrewNestAuth.getSession();session.name=`${data.firstName} ${data.lastName}`.trim();session.email=data.email;CrewNestStorage.set("demoSession",session);originalProfile=data;CrewNestUtils.toast("Profile changes saved");});
+document.getElementById("cancelProfile").addEventListener("click",()=>{populate(originalProfile);CrewNestUtils.toast("Unsaved changes cancelled");});
+</script></body></html>

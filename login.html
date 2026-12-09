@@ -34,14 +34,20 @@
       <p class="text-muted mb-4">Sign in to continue to your workspace.</p>
       <form id="loginForm" novalidate>
         <div class="mb-3">
-          <label class="form-label" for="email">Work email</label>
-          <input class="form-control" id="email" type="email" value="olivia@crewnest.demo" required>
+          <label class="form-label" for="email">Demo account</label>
+          <select class="form-select" id="email" required>
+            <option value="superadmin@crewnest.com">Super Admin — superadmin@crewnest.com</option>
+            <option value="admin@crewnest.com" selected>Company Admin — admin@crewnest.com</option>
+            <option value="hr@crewnest.com">HR Manager — hr@crewnest.com</option>
+            <option value="manager@crewnest.com">Department Manager — manager@crewnest.com</option>
+            <option value="employee@crewnest.com">Employee — employee@crewnest.com</option>
+          </select>
           <div class="invalid-feedback">Enter a valid work email.</div>
         </div>
         <div class="mb-2">
           <label class="form-label" for="password">Password</label>
           <div class="input-group">
-            <input class="form-control" id="password" type="password" value="DemoOnly123!" minlength="6" required>
+            <input class="form-control" id="password" type="password" value="Demo@123" minlength="6" required>
             <button class="btn btn-outline-secondary" id="togglePassword" type="button" aria-label="Show password"><i class="bi bi-eye"></i></button>
           </div>
           <div class="invalid-feedback d-block" id="passwordFeedback" style="display:none!important"></div>
@@ -55,7 +61,7 @@
         </div>
         <button class="btn btn-primary w-100 py-2" type="submit">Sign in</button>
       </form>
-      <div class="role-banner mt-4">Demo login only — not production authentication.</div>
+      <div class="role-banner mt-4">Demo login only — password: <strong>Demo@123</strong>. Not production authentication.</div>
       <div class="text-muted small text-center mt-4">By continuing, you agree to the demo Terms and Privacy Policy.</div>
     </section>
   </main>
@@ -78,7 +84,11 @@
         form.classList.add("was-validated");
         return;
       }
-      CrewNestAuth.login(document.getElementById("email").value);
+      const session = CrewNestAuth.login(document.getElementById("email").value, document.getElementById("password").value);
+      if (!session) {
+        CrewNestUtils.toast("Invalid demo credentials", "danger");
+        return;
+      }
       window.location.href = "dashboard.html";
     });
   </script>

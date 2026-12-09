@@ -4,6 +4,19 @@ CrewNest is a premium, responsive human resource management frontend inspired by
 
 > This repository is a frontend demonstration. Mock authentication and localStorage persistence are not production security controls. Payroll values are demo calculations until a validated backend engine is connected.
 
+## Demo accounts
+Use password `Demo@123` for all accounts:
+
+| Role | Email |
+|---|---|
+| Super Admin | superadmin@crewnest.com |
+| Company Admin | admin@crewnest.com |
+| HR Manager | hr@crewnest.com |
+| Department Manager | manager@crewnest.com |
+| Employee | employee@crewnest.com |
+
+Demo role switching and JavaScript permissions are not production authorization. Real authorization must be enforced by a secure backend API.
+
 ## Features
 - Responsive sidebar and top navigation
 - Demo login and password reset workflow
@@ -13,6 +26,8 @@ CrewNest is a premium, responsive human resource management frontend inspired by
 - Dashboard metrics, attendance chart, department split, and team overview
 - Modular CSS and JavaScript structure
 - LocalStorage demo persistence
+- Functional employee self-service attendance, leave, payslip, expense, document, asset, and holiday workflows
+- Cross-role leave, attendance correction, expense, and asset return approvals
 - Structured JSON demo data
 
 ## Technology

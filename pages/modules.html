@@ -19,38 +19,60 @@
           </div>
           <div data-role-switcher></div>
         </div>
-        <section class="row g-3 mb-3">
-          <div class="col-md-4"><article class="metric-card"><div class="metric-icon"><i class="bi bi-grid"></i></div><div><div class="metric-value">Demo</div><div class="metric-label">Workflow status</div></div></article></div>
-          <div class="col-md-4"><article class="metric-card"><div class="metric-icon" style="background:#e4f7f3;color:#12a594"><i class="bi bi-check-circle"></i></div><div><div class="metric-value">Ready</div><div class="metric-label">Frontend foundation</div></div></article></div>
-          <div class="col-md-4"><article class="metric-card"><div class="metric-icon" style="background:#fff1c9;color:#b77900"><i class="bi bi-plug"></i></div><div><div class="metric-value">API</div><div class="metric-label">Integration pending</div></div></article></div>
-        </section>
-        <section class="panel">
-          <div class="panel-header">
-            <h2 id="modulePanelTitle">Module workspace</h2>
-            <button class="btn btn-primary btn-sm" type="button" id="demoAction"><i class="bi bi-plus-lg me-1"></i>Create demo item</button>
-          </div>
-          <div class="empty-state" id="moduleEmpty">
-            <i class="bi bi-grid-3x3-gap"></i>
-            <h2 class="h6 text-dark mb-2">This module is ready for implementation</h2>
-            <p class="mb-3">The interface is mapped to the shared SaaS shell. Demo workflows can be connected here before a REST API is available.</p>
-            <button class="btn btn-light" type="button" id="learnMore">View integration notes</button>
-          </div>
-        </section>
+        <section id="moduleContent"></section>
       </div>
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="../assets/js/storage.js"></script>
   <script src="../assets/js/utilities.js"></script>
   <script src="../assets/js/auth-demo.js"></script>
+  <script src="../assets/js/role-service.js"></script>
+  <script src="../assets/js/permission-service.js"></script>
   <script src="../assets/js/router.js"></script>
   <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/self-service-services.js"></script>
+  <script src="../assets/js/module-features.js"></script>
+  <script src="../assets/js/company-admin-services.js"></script>
+  <script src="../assets/js/company-admin-ui.js"></script>
   <script>
+    function renderCurrentModule() {
+      const title = new URLSearchParams(window.location.search).get("module") || "Module";
+      const host = document.getElementById("moduleContent");
+      if (title === "My Attendance") CrewNestModuleFeatures.renderAttendance(host);
+      else if (title === "Apply for Leave") CrewNestModuleFeatures.renderLeaveApply(host);
+      else if (title === "My Leave Requests") CrewNestModuleFeatures.renderLeaveRequests(host);
+      else if (title === "My Payslips") CrewNestModuleFeatures.renderPayslips(host);
+      else if (title === "My Expenses") CrewNestModuleFeatures.renderExpenses(host);
+      else if (title === "My Documents") CrewNestModuleFeatures.renderDocuments(host);
+      else if (title === "My Assets") CrewNestModuleFeatures.renderAssets(host);
+      else if (title === "Holiday Calendar") CrewNestModuleFeatures.renderHolidays(host);
+      else if (["Leave Approvals","Expense Approvals","Attendance Corrections","Asset Return Requests"].includes(title)) CrewNestModuleFeatures.renderApprovals(host,title);
+      else if (title === "Employee Management") CompanyAdminUI.renderEmployees(host);
+      else if (title === "Organization") CompanyAdminUI.renderOrganization(host);
+      else if (title === "Departments") CompanyAdminUI.renderDepartments(host);
+      else if (title === "Designations") CompanyAdminUI.renderDesignations(host);
+      else if (title === "Attendance") CompanyAdminUI.renderAttendance(host);
+      else if (title === "Leave Management") CompanyAdminUI.renderLeave(host);
+      else if (title === "Shift Management") CompanyAdminUI.renderShifts(host);
+      else if (title === "Payroll") CompanyAdminUI.renderPayroll(host);
+      else if (title === "Recruitment") CompanyAdminUI.renderRecruitment(host);
+      else if (title === "Performance") CompanyAdminUI.renderPerformance(host);
+      else if (title === "Expenses") CompanyAdminUI.renderExpenses(host);
+      else if (title === "Assets") CompanyAdminUI.renderAssets(host);
+      else if (title === "Reports") CompanyAdminUI.renderReports(host);
+      else host.innerHTML = CrewNestModuleFeatures.panel(title, `<div class="empty-state py-5"><i class="bi bi-grid-3x3-gap"></i><h2 class="h6 text-dark">Demo workspace ready</h2><p>This company module is prepared for backend integration and retains the shared CrewNest interface.</p></div>`);
+    }
     document.addEventListener("DOMContentLoaded", () => {
       const title = new URLSearchParams(window.location.search).get("module") || "Module";
+      if (!CrewNestPermissions.canAccessModule(title)) {
+        document.querySelector(".page-wrap").innerHTML = `<div class="empty-state panel mt-5"><i class="bi bi-shield-lock text-danger"></i><h1 class="h4 text-dark">Access denied</h1><p>You do not have permission to open this workspace.</p><a class="btn btn-primary" href="../dashboard.html">Return to dashboard</a></div>`;
+        return;
+      }
       document.getElementById("moduleTitle").textContent = title;
-      document.getElementById("modulePanelTitle").textContent = `${title} workspace`;
       document.title = `${title} | CrewNest HRMS`;
+      renderCurrentModule();
     });
     document.getElementById("demoAction")?.addEventListener("click", () => CrewNestUtils.toast("Demo item created"));
     document.getElementById("learnMore")?.addEventListener("click", () => CrewNestUtils.toast("See documentation/BACKEND-INTEGRATION.md"));
